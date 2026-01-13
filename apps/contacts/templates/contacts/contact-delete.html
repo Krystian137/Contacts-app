@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% block content %}
+
+<div class="form-container">
+    <h2 class="section-title text-danger">Potwierdź usunięcie</h2>
+
+    <div class="alert alert-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Czy na pewno chcesz usunąć kontakt <strong>{{ object.first_name }} {{ object.last_name }}</strong>?
+    </div>
+
+    <div class="contact-details mb-4">
+        <p><strong>Email:</strong> {{ object.email }}</p>
+        <p><strong>Telefon:</strong> {{ object.phone_number }}</p>
+        <p><strong>Miasto:</strong> {{ object.city }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-trash"></i> Tak, usuń
+            </button>
+            <a href="{% url 'contacts' %}" class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i> Anuluj
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
